@@ -1,6 +1,6 @@
 <p>Dit beleid legt uit welke persoonsgegevens {{ app_name }} verzamelt, waarom, wie ze kan zien en welke rechten je hebt.</p>
 <h2>Wie is verantwoordelijk</h2>
-<p>Verantwoordelijk voor je persoonsgegevens: {{ operator ?? 'de beheerders van ' ~ app_name }}. Voor elke vraag over je gegevens, of om een van de rechten hieronder uit te oefenen, mail je naar <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+<p>Verantwoordelijk voor je persoonsgegevens: {{ operator ?? ('de beheerders van ' ~ app_name) }}. Voor elke vraag over je gegevens, of om een van de rechten hieronder uit te oefenen, mail je naar <a href="mailto:{{ email }}">{{ email }}</a>.</p>
 <h2>Wat we verzamelen</h2>
 <ul>
     <li><strong>Accountgegevens:</strong> {% block account %}je spelersnaam, je e-mailadres en je wachtwoord (alleen opgeslagen als eenrichtingshash){% endblock %}.</li>

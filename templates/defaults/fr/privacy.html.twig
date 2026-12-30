@@ -1,6 +1,6 @@
 <p>Cette politique explique quelles données personnelles {{ app_name }} collecte, pourquoi, qui peut les voir et quels sont vos droits.</p>
 <h2>Qui est responsable</h2>
-<p>Responsable de vos données personnelles : {{ operator ?? 'les administrateurs de ' ~ app_name }}. Pour toute question sur vos données, ou pour exercer l'un des droits ci-dessous, écrivez à <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+<p>Responsable de vos données personnelles : {{ operator ?? ('les administrateurs de ' ~ app_name) }}. Pour toute question sur vos données, ou pour exercer l'un des droits ci-dessous, écrivez à <a href="mailto:{{ email }}">{{ email }}</a>.</p>
 <h2>Ce que nous collectons</h2>
 <ul>
     <li><strong>Données de compte :</strong> {% block account %}votre nom de joueur, votre adresse e-mail et votre mot de passe (stocké uniquement sous forme de hachage à sens unique){% endblock %}.</li>

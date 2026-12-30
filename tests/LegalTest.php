@@ -87,6 +87,23 @@ final class LegalTest extends WebTestCase
         yield 'everything' => [['avatar' => true, 'google' => true, 'two_factor' => true, 'recaptcha' => true, 'push' => true, 'purchases' => true, 'sign_in_days' => 90, 'inactive_warn_days' => 180, 'inactive_grace_days' => 30, 'deletion_grace_days' => 14, 'live_cookie' => 'live', 'live_cookie_hours' => 12]];
     }
 
+    public function testTheTextsNameWhoRunsTheAppWhenConfigured(): void
+    {
+        $responsible = static function (string $operator): string {
+            $_ENV['LEGAL_OPERATOR'] = $operator;
+            $kernel = new TestKernel('test', true);
+            $kernel->boot();
+            $body = $kernel->getContainer()->get('test.service_container')->get(DefaultTexts::class)->bodies(Page::Privacy)['en'];
+            $kernel->shutdown();
+            unset($_ENV['LEGAL_OPERATOR']);
+
+            return $body;
+        };
+
+        self::assertStringContainsString('personal data: the administrators of Test Game. For', $responsible(''));
+        self::assertStringContainsString('personal data: Jane Doe. For', $responsible('Jane Doe'));
+    }
+
     public function testTheTextsSayWhatTheOtherBundlesAreConfiguredToDo(): void
     {
         $kernel = new TestKernel('test', true, ['detect' => true]);

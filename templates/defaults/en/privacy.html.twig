@@ -1,6 +1,6 @@
 <p>This policy explains which personal data {{ app_name }} collects, why, who can see it, and what your rights are.</p>
 <h2>Who is responsible</h2>
-<p>Responsible for your personal data: {{ operator ?? 'the administrators of ' ~ app_name }}. For any question about your data, or to use one of the rights below, email <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+<p>Responsible for your personal data: {{ operator ?? ('the administrators of ' ~ app_name) }}. For any question about your data, or to use one of the rights below, email <a href="mailto:{{ email }}">{{ email }}</a>.</p>
 <h2>What we collect</h2>
 <ul>
     <li><strong>Account details:</strong> {% block account %}your player name, your email address and your password (stored only as a one-way hash){% endblock %}.</li>
