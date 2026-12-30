@@ -169,6 +169,18 @@ final class LegalTest extends WebTestCase
         self::assertCount(2, $this->em->getRepository(LegalAcceptance::class)->findAll());
     }
 
+    public function testAnAppCanLeaveItAtRecordingWhoAccepted(): void
+    {
+        $_ENV['LEGAL_ENFORCE'] = '0';
+        try {
+            $this->client->loginUser($this->users()[1]);
+            $this->client->request('GET', '/', server: self::PAGE);
+            self::assertResponseIsSuccessful();
+        } finally {
+            unset($_ENV['LEGAL_ENFORCE']);
+        }
+    }
+
     public function testPagesWaitUntilTheUserAccepts(): void
     {
         $this->client->request('GET', '/', server: self::PAGE);

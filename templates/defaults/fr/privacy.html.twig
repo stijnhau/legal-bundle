@@ -5,7 +5,7 @@
 <ul>
     <li><strong>Données de compte :</strong> {% block account %}votre nom de joueur, votre adresse e-mail et votre mot de passe (stocké uniquement sous forme de hachage à sens unique){% endblock %}.</li>
     {% if facts.google or facts.two_factor %}<li><strong>Données de connexion :</strong> {% if facts.google %}si vous vous connectez avec Google, votre identifiant de compte Google{% endif %}{% if facts.google and facts.two_factor %} ; {% endif %}{% if facts.two_factor %}si vous activez l'authentification à deux facteurs, le secret servant à vérifier vos codes{% endif %}.</li>{% endif %}
-    <li><strong>Profil :</strong> {% if facts.avatar %}votre photo de profil, {% endif %}ce que vous écrivez sur vous et votre langue.</li>
+    <li><strong>Profil :</strong> {% block profile %}{% if facts.avatar %}votre photo de profil, {% endif %}ce que vous écrivez sur vous et votre langue{% endblock %}.</li>
     <li><strong>Données de jeu :</strong> {% block game %}votre progression et tout ce que vous faites d'autre dans le jeu{% endblock %}.</li>
     <li><strong>Ce que vous écrivez :</strong> messages, chat, messages du forum et signalements que vous envoyez aux administrateurs.</li>
     <li><strong>Paramètres de notification :</strong> les notifications et e-mails que vous souhaitez.{% if facts.push %} Si vous activez les notifications push, également l'adresse que le service push de votre navigateur nous a fournie pour cet appareil.{% endif %}</li>

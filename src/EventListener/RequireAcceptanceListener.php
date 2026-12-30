@@ -29,13 +29,14 @@ final class RequireAcceptanceListener
         private readonly Security $security,
         private readonly UrlGeneratorInterface $urls,
         private readonly array $allowedRoutes,
+        private readonly bool $enforce = true,
     ) {
     }
 
     public function __invoke(RequestEvent $event): void
     {
         $request = $event->getRequest();
-        if (!$event->isMainRequest() || !$request->isMethod('GET') || !self::isPage($request) || $this->isAllowed($request)) {
+        if (!$this->enforce || !$event->isMainRequest() || !$request->isMethod('GET') || !self::isPage($request) || $this->isAllowed($request)) {
             return;
         }
 

@@ -41,6 +41,7 @@ use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
  *     locales: [en, nl, fr]         # the first is what other languages read
  *     pages: [terms, privacy, cookies]
  *     accept: [terms]               # what users have to accept
+ *     enforce: true                 # stop who hasn't accepted yet
  *     allowed_routes: []            # stay open to who hasn't accepted yet; * is a wildcard
  *     audit_action: legal.published # what the audit log calls a new version
  *     admin_role: ROLE_ADMIN
@@ -97,6 +98,7 @@ final class StijnhauLegalBundle extends AbstractBundle
                     ->defaultValue([Page::Terms->value])
                     ->enumPrototype()->values($pages)->end()
                 ->end()
+                ->booleanNode('enforce')->defaultTrue()->end()
                 ->arrayNode('allowed_routes')->scalarPrototype()->end()->end()
                 ->scalarNode('audit_action')->defaultValue('legal.published')->cannotBeEmpty()->end()
                 ->scalarNode('admin_role')->defaultValue('ROLE_ADMIN')->cannotBeEmpty()->end()
@@ -187,7 +189,7 @@ final class StijnhauLegalBundle extends AbstractBundle
 
         // After the firewall (8), and after the listeners that keep banned or unconfirmed users on a page of their own (-10).
         $services->set(RequireAcceptanceListener::class)
-            ->args([service(LegalAcceptances::class), service('security.helper'), service('router'), $config['allowed_routes']])
+            ->args([service(LegalAcceptances::class), service('security.helper'), service('router'), $config['allowed_routes'], $config['enforce']])
             ->tag('kernel.event_listener', ['event' => KernelEvents::REQUEST, 'priority' => -16]);
 
         $services->set(AcceptTermsType::class)

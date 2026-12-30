@@ -5,7 +5,7 @@
 <ul>
     <li><strong>Accountgegevens:</strong> {% block account %}je spelersnaam, je e-mailadres en je wachtwoord (alleen opgeslagen als eenrichtingshash){% endblock %}.</li>
     {% if facts.google or facts.two_factor %}<li><strong>Aanmeldgegevens:</strong> {% if facts.google %}als je inlogt met Google, het nummer van je Google-account{% endif %}{% if facts.google and facts.two_factor %}; {% endif %}{% if facts.two_factor %}als je tweestapsverificatie inschakelt, het geheim waarmee je codes worden gecontroleerd{% endif %}.</li>{% endif %}
-    <li><strong>Profiel:</strong> {% if facts.avatar %}je profielfoto, {% endif %}wat je over jezelf schrijft en je taal.</li>
+    <li><strong>Profiel:</strong> {% block profile %}{% if facts.avatar %}je profielfoto, {% endif %}wat je over jezelf schrijft en je taal{% endblock %}.</li>
     <li><strong>Spelgegevens:</strong> {% block game %}je voortgang en alles wat je verder in het spel doet{% endblock %}.</li>
     <li><strong>Wat je schrijft:</strong> berichten, chat, forumberichten en meldingen die je naar de beheerders stuurt.</li>
     <li><strong>Meldingsinstellingen:</strong> welke meldingen en e-mails je wilt.{% if facts.push %} Schakel je pushmeldingen in, dan ook het adres dat de pushdienst van je browser ons voor dat apparaat gaf.{% endif %}</li>

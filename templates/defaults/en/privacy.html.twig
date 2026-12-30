@@ -5,7 +5,7 @@
 <ul>
     <li><strong>Account details:</strong> {% block account %}your player name, your email address and your password (stored only as a one-way hash){% endblock %}.</li>
     {% if facts.google or facts.two_factor %}<li><strong>Sign-in details:</strong> {% if facts.google %}if you sign in with Google, your Google account identifier{% endif %}{% if facts.google and facts.two_factor %}; {% endif %}{% if facts.two_factor %}if you turn on two-factor authentication, the secret used to check your codes{% endif %}.</li>{% endif %}
-    <li><strong>Profile:</strong> {% if facts.avatar %}your profile picture, {% endif %}what you write about yourself and your language.</li>
+    <li><strong>Profile:</strong> {% block profile %}{% if facts.avatar %}your profile picture, {% endif %}what you write about yourself and your language{% endblock %}.</li>
     <li><strong>Game data:</strong> {% block game %}your progress and everything else you do in the game{% endblock %}.</li>
     <li><strong>What you write:</strong> messages, chat, forum posts and reports you send to the administrators.</li>
     <li><strong>Notification settings:</strong> which notifications and emails you want.{% if facts.push %} If you turn on push notifications, also the address your browser's push service gave us for that device.{% endif %}</li>

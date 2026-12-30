@@ -13,7 +13,7 @@
         <p>{{ (text.isDefault ? 'admin.default_help' : 'admin.edited_help')|trans }}</p>
         {{ form_start(form) }}
             {{ form_errors(form) }}
-            {{ form_rest(form) }}
+            {% block legal_admin_form %}{{ form_rest(form) }}{% endblock %}
             <button type="submit">{{ 'admin.publish'|trans }}</button>
         {{ form_end(form) }}
     </section>

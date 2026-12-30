@@ -39,6 +39,7 @@ stijnhau_legal:
     locales: [en, nl, fr]              # the first is what other languages read
     pages: [terms, privacy, cookies]   # and refund-policy
     accept: [terms]                    # what users have to accept
+    enforce: true                      # stop who hasn't accepted yet
     allowed_routes: []                 # stay open to who hasn't accepted yet; * is a wildcard
     audit_action: legal.published
     admin_role: ROLE_ADMIN
@@ -90,7 +91,7 @@ What only your app does goes in a template that overrides a block, one per langu
 
 | Page | Blocks |
 |---|---|
-| `privacy` | `account`, `game`, `collected` (list items), `erasure` |
+| `privacy` | `account`, `profile`, `game`, `collected` (list items), `erasure` |
 | `terms` | `rules` (list items), `extra` (sections) |
 | `cookies` | `cookies`, `storage` (list items) |
 
@@ -105,6 +106,8 @@ $legalAcceptances->accept($user);
 ```
 
 Everyone else (existing users, Google sign-ups) is sent to `/legal/accept` when they open a page. Only page loads are stopped, not the requests of a page that is already open. Add the routes people need without agreeing, such as signing out and deleting their account, to `allowed_routes`.
+
+Functional tests that sign users in directly would all end up there: set `enforce` to an environment variable (`'%env(bool:LEGAL_ENFORCE)%'`) and turn it off for them.
 
 An admin who publishes a version with "Ask everyone to agree again" makes everyone accept it. Other changes, such as a fixed typo or a changed default, ask nothing.
 

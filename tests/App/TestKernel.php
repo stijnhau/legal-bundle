@@ -102,6 +102,7 @@ final class TestKernel extends Kernel
             $container->extension('stijnhau_sign_in_history', ['retention' => '45 days']);
             $container->extension('stijnhau_live_update', ['issuer' => 'urn:app', 'cookie_lifetime' => 7200]);
         }
+        $container->parameters()->set('env(LEGAL_ENFORCE)', '1');
         $container->extension('stijnhau_legal', [
             'text_class' => LegalText::class,
             'acceptance_class' => LegalAcceptance::class,
@@ -109,6 +110,7 @@ final class TestKernel extends Kernel
             'contact_email' => 'privacy@example.com',
             'pages' => ['terms', 'privacy', 'cookies'],
             'allowed_routes' => ['open_*'],
+            'enforce' => '%env(bool:LEGAL_ENFORCE)%',
             'facts' => array_diff_key($this->facts, ['detect' => true]),
         ]);
         $services = $container->services();
