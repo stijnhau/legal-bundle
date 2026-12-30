@@ -9,7 +9,7 @@
         "php": ">=8.4",
         "doctrine/doctrine-bundle": "^3.0",
         "doctrine/orm": "^3.0",
-        "stijnhau/moderation-bundle": "^0.1.3",
+        "stijnhau/moderation-bundle": "^0.1.3 || ^0.2",
         "stijnhau/rich-text-bundle": "^0.1",
         "symfony/clock": "^8.1",
         "symfony/config": "^8.1",
