@@ -249,6 +249,11 @@ final class LegalTest extends WebTestCase
         $this->client->request('POST', '/legal/accept', ['versions' => ['terms' => '0']]);
         self::assertResponseStatusCodeSame(403);
         self::assertNull($this->acceptances()->acceptedVersion($player, Page::Terms));
+
+        // Nor is it skipped when there's nothing left to accept.
+        $this->acceptances()->accept($this->em->find($player::class, $player->getId()));
+        $this->client->request('POST', '/legal/accept');
+        self::assertResponseStatusCodeSame(403);
     }
 
     public function testTheSignUpFormNeedsTheTick(): void

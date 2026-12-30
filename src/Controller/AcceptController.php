@@ -32,6 +32,10 @@ final class AcceptController extends AbstractController
             throw $this->createAccessDeniedException();
         }
 
+        if ($request->isMethod('POST') && !$this->isCsrfTokenValid(self::CSRF_TOKEN, $request->request->getString('_token'))) {
+            throw $this->createAccessDeniedException('Invalid CSRF token.');
+        }
+
         $next = self::localPath($request->query->getString('next'));
         $versions = [];
         foreach ($this->acceptances->pending($user) as $page) {
@@ -43,9 +47,6 @@ final class AcceptController extends AbstractController
 
         $changed = false;
         if ($request->isMethod('POST')) {
-            if (!$this->isCsrfTokenValid(self::CSRF_TOKEN, $request->request->getString('_token'))) {
-                throw $this->createAccessDeniedException('Invalid CSRF token.');
-            }
             // What they read may have been replaced since: then they get to read that first.
             // == : the form sends the versions as strings.
             if ($request->request->all('versions') == $versions) {
