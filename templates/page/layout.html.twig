@@ -1,0 +1,12 @@
+{#- The legal pages extend this. Override it at
+    templates/bundles/StijnhauLegalBundle/page/layout.html.twig to use your
+    own layout: keep the `legal_title` and `legal` blocks. -#}
+{% extends 'base.html.twig' %}
+
+{% block title %}{% block legal_title %}{% endblock %}{% endblock %}
+
+{% block body %}
+    <div class="legal">
+        {% block legal %}{% endblock %}
+    </div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends '@StijnhauLegal/admin/layout.html.twig' %}
+{% trans_default_domain 'stijnhau_legal' %}
+
+{% block legal_title %}{{ page|trans }} · {{ 'admin.title'|trans }}{% endblock %}
+
+{% block legal_admin %}
+    <p class="breadcrumbs"><a href="{{ path('stijnhau_legal_admin') }}">{{ 'admin.title'|trans }}</a></p>
+    <div class="page-head">
+        <h1>{{ page|trans }}</h1>
+        <a href="{{ path('stijnhau_legal_page', {page: page.value}) }}" target="_blank">{{ 'admin.view'|trans }}</a>
+    </div>
+    <section class="card legal-compose">
+        <p>{{ (text.isDefault ? 'admin.default_help' : 'admin.edited_help')|trans }}</p>
+        {{ form_start(form) }}
+            {{ form_errors(form) }}
+            {{ form_rest(form) }}
+            <button type="submit">{{ 'admin.publish'|trans }}</button>
+        {{ form_end(form) }}
+    </section>
+    {% if not text.isDefault %}
+        <section class="card">
+            <form method="post" action="{{ path('stijnhau_legal_admin_restore', {page: page.value}) }}" id="legal-restore">
+                <input type="hidden" name="_token" value="{{ csrf_token('legal-' ~ page.value) }}">
+                <button type="submit">{{ 'admin.restore'|trans }}</button>
+            </form>
+        </section>
+    {% endif %}
+    {% if history is not empty %}
+        <section class="card">
+            <h2>{{ 'admin.history'|trans }}</h2>
+            <ul class="legal-history">
+                {% for each in history %}
+                    <li><a href="{{ path('stijnhau_legal_admin_version', {page: page.value, version: each.version}) }}">{{ 'admin.version'|trans }} {{ each.version }}</a>
+                        {{ each.publishedAt|date('Y-m-d H:i') }} · {{ (each.isDefault ? 'admin.default' : 'admin.edited')|trans }}{% if each.mustAccept %} · {{ 'admin.must_accept'|trans }}{% endif %}</li>
+                {% endfor %}
+            </ul>
+        </section>
+    {% endif %}
+{% endblock %}

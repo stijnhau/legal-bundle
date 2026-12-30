@@ -1,0 +1,52 @@
+<p>This policy explains which personal data {{ app_name }} collects, why, who can see it, and what your rights are.</p>
+<h2>Who is responsible</h2>
+<p>Responsible for your personal data: {{ operator ?? 'the administrators of ' ~ app_name }}. For any question about your data, or to use one of the rights below, email <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+<h2>What we collect</h2>
+<ul>
+    <li><strong>Account details:</strong> {% block account %}your player name, your email address and your password (stored only as a one-way hash){% endblock %}.</li>
+    {% if facts.google or facts.two_factor %}<li><strong>Sign-in details:</strong> {% if facts.google %}if you sign in with Google, your Google account identifier{% endif %}{% if facts.google and facts.two_factor %}; {% endif %}{% if facts.two_factor %}if you turn on two-factor authentication, the secret used to check your codes{% endif %}.</li>{% endif %}
+    <li><strong>Profile:</strong> {% if facts.avatar %}your profile picture, {% endif %}what you write about yourself and your language.</li>
+    <li><strong>Game data:</strong> {% block game %}your progress and everything else you do in the game{% endblock %}.</li>
+    <li><strong>What you write:</strong> messages, chat, forum posts and reports you send to the administrators.</li>
+    <li><strong>Notification settings:</strong> which notifications and emails you want.{% if facts.push %} If you turn on push notifications, also the address your browser's push service gave us for that device.{% endif %}</li>
+    {% if facts.sign_in_days %}<li><strong>Anti-cheat data:</strong> the IP address and browser you sign in from, and a device fingerprint: a one-way hash your browser computes from things like your screen size, time zone, language and graphics card. Only the hash is sent to us.</li>{% endif %}
+    {% block collected %}{% endblock %}
+    {% if facts.purchases %}<li><strong>Purchases:</strong> what you bought, when and for how much. You pay on Stripe's page: we never see your card details.</li>{% endif %}
+    <li><strong>Agreements:</strong> which version of our terms you agreed to, and when.</li>
+    <li><strong>Technical data:</strong> to slow down password guessing, sign-in attempts are counted per email address and IP address for a short time. Our web server may also keep standard access logs.</li>
+</ul>
+<h2>Why we use it</h2>
+<ul>
+    <li>To run the game and your account. This is necessary to provide the service you signed up for.</li>
+    <li>To keep the game safe and fair: preventing abuse, cheating and spam, and handling reports. This is our legitimate interest.</li>
+    <li>To tell you what happens in the game, by email{% if facts.push %} or push notification{% endif %}. You choose which you get in your settings.{% if facts.push %} Push notifications are only sent if you turn them on.{% endif %} Emails about your account itself, such as a password reset, are always sent.</li>
+    {% if facts.purchases %}<li>To handle your purchases, and to keep the records the law asks for.</li>{% endif %}
+</ul>
+<p>We do not sell your data and we do not use it for advertising.{% if facts.sign_in_days %} Accounts that signed in from the same IP address or device are flagged automatically, so that an administrator can check for one person playing several accounts. An administrator always looks at these flags; nothing happens to your account automatically.{% endif %}</p>
+<h2>Who can see it</h2>
+<ul>
+    <li><strong>Other players</strong> see your player name, your profile and what you post in the game. They never see your email address. Private messages are only shown to you and who you write to, and to administrators when one is reported.</li>
+    <li><strong>Administrators</strong> can see accounts and content, to moderate the game and help you.</li>
+    <li><strong>Service providers</strong> that host the game and deliver its emails process data on our behalf, only to run the service.</li>
+    {% if facts.google %}<li><strong>Google</strong>, if you choose to sign in with Google.</li>{% endif %}
+    {% if facts.recaptcha %}<li><strong>Google</strong>, when you create an account with a password: the registration page may use Google reCAPTCHA to tell people from bots, which processes your IP address and technical details about your browser.</li>{% endif %}
+    {% if facts.purchases %}<li><strong>Stripe</strong>, if you buy something. Stripe handles the payment under its own privacy policy.</li>{% endif %}
+    {% if facts.push %}<li><strong>Your browser's push service</strong> (run by your browser's maker), if you turn on push notifications.</li>{% endif %}
+</ul>
+<p>Some of these companies may process data outside the European Economic Area. They then have to protect it in a way the GDPR accepts.</p>
+<h2>How long we keep it</h2>
+<ul>
+    <li>We keep your data for as long as your account exists.</li>
+    {% if facts.sign_in_days %}<li>Sign-in records (IP addresses, browsers and device fingerprints) are deleted after {{ facts.sign_in_days }} days, or when your account is erased.</li>{% endif %}
+    {% if facts.inactive_warn_days %}<li>If you do not play for {{ facts.inactive_warn_days }} days, we email you. If you do not come back within {{ facts.inactive_grace_days }} days after that email, your account is erased.</li>{% endif %}
+    <li>You can delete your account in your settings.{% if facts.deletion_grace_days %} It is taken out of the game at once and erased {{ facts.deletion_grace_days }} days later. Until then you can cancel by signing in again.{% else %} It is then erased at once.{% endif %}</li>
+    <li>{% block erasure %}Erasing your account removes your email address, name, profile and sign-in details. Messages and forum posts you wrote stay visible to the people they were part of, without your name.{% endblock %}</li>
+    {% if facts.purchases %}<li>Records of purchases are kept for as long as tax law asks.</li>{% endif %}
+</ul>
+<h2>Your rights</h2>
+<p>Under the GDPR you have the right to see your personal data, have it corrected or erased, limit or object to its use, get a copy of it, and withdraw consent you gave at any time. Email us to use these rights and we answer within one month. You can change most of your data yourself in your settings, and download a copy of it there.</p>
+<p>You also have the right to complain to your national data protection authority.{% if country == 'BE' %} In Belgium that is the Data Protection Authority (Gegevensbeschermingsautoriteit / Autorité de protection des données).{% endif %}</p>
+<h2>Cookies</h2>
+<p>We only use cookies that are strictly necessary. Details are in our <a href="{{ path('stijnhau_legal_page', {page: 'cookies'}) }}">cookie policy</a>.</p>
+<h2>Changes to this policy</h2>
+<p>If we change this policy, we change the date at the top of this page.</p>

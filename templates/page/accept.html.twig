@@ -1,0 +1,20 @@
+{% extends '@StijnhauLegal/page/layout.html.twig' %}
+{% trans_default_domain 'stijnhau_legal' %}
+
+{% block legal_title %}{{ (is_update ? 'accept.title_update' : 'accept.title')|trans }}{% endblock %}
+
+{% block legal %}
+    <h1>{{ (is_update ? 'accept.title_update' : 'accept.title')|trans }}</h1>
+    <p>{{ (is_update ? 'accept.intro_update' : 'accept.intro')|trans }}</p>
+    <ul>
+        {% for page in pages %}
+            <li><a href="{{ path('stijnhau_legal_page', {page: page.value}) }}" target="_blank">{{ page|trans }}</a></li>
+        {% endfor %}
+    </ul>
+    <form method="post" action="{{ path('stijnhau_legal_accept', {next: next}) }}" id="legal-accept">
+        <input type="hidden" name="_token" value="{{ csrf_token('stijnhau_legal_accept') }}">
+        {% for page, version in versions %}<input type="hidden" name="versions[{{ page }}]" value="{{ version }}">{% endfor %}
+        <button type="submit">{{ 'accept.submit'|trans }}</button>
+    </form>
+    {% block legal_accept_leave %}{% endblock %}
+{% endblock %}

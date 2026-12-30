@@ -1,0 +1,35 @@
+<p>These terms are the agreement between you and {{ app_name }}. By creating an account you agree to them.</p>
+<h2>Who we are</h2>
+<p>{{ app_name }} is run by {{ operator ?? 'its administrators' }}. You can reach us at <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+<h2>Your account</h2>
+<p>Give a correct email address and keep your password to yourself: you are responsible for what happens on your account. If you are too young to enter into an agreement where you live, you need permission from a parent or guardian.</p>
+<h2>Fair play</h2>
+<p>You may not:</p>
+<ul>
+    <li>use more than one account to gain an advantage;</li>
+    <li>let bots or scripts play for you;</li>
+    <li>exploit bugs instead of reporting them;</li>
+    <li>harass or threaten other players, or post anything illegal, hateful or sexually explicit;</li>
+    <li>pretend to be someone else, or send spam;</li>
+    <li>break into {{ app_name }}, overload it or get in the way of other players in any other way.</li>
+    {% block rules %}{% endblock %}
+</ul>
+<h2>What you post</h2>
+<p>What you write and upload stays yours. You allow us to store it and show it in the game for as long as it is there. Only post what you have the right to post. We may remove what breaks these terms.</p>
+<h2>Virtual goods</h2>
+<p>Money, items and everything else you have in the game only exist in the game. They have no value outside it and cannot be exchanged for real money or sold.{% if not facts.purchases %} You cannot buy anything with real money.{% endif %} We may change how the game works, and with it what they are worth in the game.</p>
+{% if facts.purchases %}
+    <h2>Purchases</h2>
+    <p>You can buy virtual currency with real money. The price is shown before you pay, and payments go through Stripe. Our <a href="{{ path('stijnhau_legal_page', {page: 'refund-policy'}) }}">refund policy</a> says when you get your money back.</p>
+{% endif %}
+{% block extra %}{% endblock %}
+<h2>If you break the rules</h2>
+<p>We may warn you, mute you, take back what you gained unfairly, or close your account for a while or for good, depending on how serious it is. If you think we got it wrong, email us and we will look at it again.</p>
+<h2>Ending your account</h2>
+<p>You can delete your account at any time in your settings.{% if facts.inactive_warn_days %} If you do not play for {{ facts.inactive_warn_days }} days we email you, and if you do not come back within {{ facts.inactive_grace_days }} days after that, we close your account.{% endif %} What happens to your data is in our <a href="{{ path('stijnhau_legal_page', {page: 'privacy'}) }}">privacy policy</a>.</p>
+<h2>What you can expect from us</h2>
+<p>We do our best to keep {{ app_name }} running, but we cannot promise that it always works, never has errors or will exist forever. As far as the law allows, we are not liable for damage caused by that. We do not limit our liability for intent or gross negligence, or where the law does not let us, and nothing in these terms takes away rights you have as a consumer.</p>
+<h2>Changes to these terms</h2>
+<p>We may change these terms. If a change matters to you, we ask you to agree to the new version before you play on. If you do not want to, you can delete your account.</p>
+<h2>Law</h2>
+<p>These terms are governed by the law of {{ country_name }}. If you are a consumer, you also keep the protection of the law of the country you live in, and you can go to court there.</p>

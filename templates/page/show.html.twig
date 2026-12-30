@@ -1,0 +1,10 @@
+{% extends '@StijnhauLegal/page/layout.html.twig' %}
+{% trans_default_domain 'stijnhau_legal' %}
+
+{% block legal_title %}{{ page|trans }}{% endblock %}
+
+{% block legal %}
+    <h1>{{ page|trans }}</h1>
+    {% if text.publishedAt %}<p class="muted">{{ 'page.updated'|trans({'%date%': text.publishedAt|date('Y-m-d')}) }}</p>{% endif %}
+    {{ text.body(app.locale)|raw }}
+{% endblock %}

@@ -1,0 +1,25 @@
+<p>Les cookies sont de petits fichiers texte qu'un site enregistre dans votre navigateur. {{ app_name }} n'utilise que ceux dont il a besoin pour fonctionner. Il n'y a aucun cookie d'analyse, de publicité ou de suivi, donc rien à accepter ou refuser.</p>
+<h2>Cookies que nous déposons</h2>
+<ul>
+    <li><strong>PHPSESSID</strong> : vous garde connecté, mémorise la langue choisie et protège les formulaires contre la falsification. Il dure jusqu'à la fermeture du navigateur.</li>
+    {% if facts.live_cookie %}<li><strong>{{ facts.live_cookie }}</strong> : permet à la page d'afficher aussitôt les nouveaux messages et autres changements. Déposé uniquement lorsque vous êtes connecté. Il dure {{ facts.live_cookie_hours }} heures.</li>{% endif %}
+    {% block cookies %}{% endblock %}
+</ul>
+<p>Ils sont strictement nécessaires, c'est pourquoi ils sont déposés sans demander de consentement.</p>
+<h2>Autre stockage dans le navigateur</h2>
+<ul>
+    <li>Lorsque vous fermez l'avis sur les cookies, nous le mémorisons dans le stockage local de votre navigateur (sous « cookie-notice-dismissed ») pour ne plus l'afficher. Cela ne quitte jamais votre appareil.</li>
+    {% if facts.sign_in_days %}<li>Tant que vous êtes connecté, une empreinte de l'appareil est calculée une fois par session de navigation afin de repérer les personnes qui jouent plusieurs comptes (voir la <a href="{{ path('stijnhau_legal_page', {page: 'privacy'}) }}">politique de confidentialité</a>). Le stockage de session de votre navigateur note que c'est fait (sous un nom commençant par « device-check-sent ») jusqu'à la fermeture du navigateur.</li>{% endif %}
+    {% block storage %}{% endblock %}
+</ul>
+<h2>Tiers</h2>
+{% if facts.google or facts.recaptcha or facts.purchases %}
+    <ul>
+        {% if facts.google %}<li>Si vous choisissez de vous connecter avec Google, vous êtes redirigé vers Google, qui peut déposer ses propres cookies selon sa propre politique.</li>{% endif %}
+        {% if facts.recaptcha %}<li>La page d'inscription peut charger Google reCAPTCHA, une vérification que vous n'êtes pas un robot, qui peut déposer son propre cookie selon la politique de Google.</li>{% endif %}
+        {% if facts.purchases %}<li>Si vous achetez quelque chose, vous payez sur la page de Stripe, qui peut déposer des cookies selon la politique de Stripe.</li>{% endif %}
+    </ul>
+{% endif %}
+<p>{{ app_name }} ne contient aucun {{ facts.google or facts.recaptcha or facts.purchases ? 'autre ' }}traqueur ni aucune publicité de tiers.</p>
+<h2>Gérer les cookies</h2>
+<p>Vous pouvez supprimer ou bloquer les cookies dans les paramètres de votre navigateur, mais sans le cookie de session vous ne pouvez pas vous connecter. Le traitement de vos données est expliqué dans la <a href="{{ path('stijnhau_legal_page', {page: 'privacy'}) }}">politique de confidentialité</a>.</p>

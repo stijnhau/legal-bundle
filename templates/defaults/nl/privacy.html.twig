@@ -1,0 +1,52 @@
+<p>Dit beleid legt uit welke persoonsgegevens {{ app_name }} verzamelt, waarom, wie ze kan zien en welke rechten je hebt.</p>
+<h2>Wie is verantwoordelijk</h2>
+<p>Verantwoordelijk voor je persoonsgegevens: {{ operator ?? 'de beheerders van ' ~ app_name }}. Voor elke vraag over je gegevens, of om een van de rechten hieronder uit te oefenen, mail je naar <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+<h2>Wat we verzamelen</h2>
+<ul>
+    <li><strong>Accountgegevens:</strong> {% block account %}je spelersnaam, je e-mailadres en je wachtwoord (alleen opgeslagen als eenrichtingshash){% endblock %}.</li>
+    {% if facts.google or facts.two_factor %}<li><strong>Aanmeldgegevens:</strong> {% if facts.google %}als je inlogt met Google, het nummer van je Google-account{% endif %}{% if facts.google and facts.two_factor %}; {% endif %}{% if facts.two_factor %}als je tweestapsverificatie inschakelt, het geheim waarmee je codes worden gecontroleerd{% endif %}.</li>{% endif %}
+    <li><strong>Profiel:</strong> {% if facts.avatar %}je profielfoto, {% endif %}wat je over jezelf schrijft en je taal.</li>
+    <li><strong>Spelgegevens:</strong> {% block game %}je voortgang en alles wat je verder in het spel doet{% endblock %}.</li>
+    <li><strong>Wat je schrijft:</strong> berichten, chat, forumberichten en meldingen die je naar de beheerders stuurt.</li>
+    <li><strong>Meldingsinstellingen:</strong> welke meldingen en e-mails je wilt.{% if facts.push %} Schakel je pushmeldingen in, dan ook het adres dat de pushdienst van je browser ons voor dat apparaat gaf.{% endif %}</li>
+    {% if facts.sign_in_days %}<li><strong>Anti-cheatgegevens:</strong> het IP-adres en de browser waarmee je inlogt, en een apparaatvingerafdruk: een eenrichtingshash die je browser berekent uit onder meer je schermgrootte, tijdzone, taal en grafische kaart. Alleen de hash wordt naar ons gestuurd.</li>{% endif %}
+    {% block collected %}{% endblock %}
+    {% if facts.purchases %}<li><strong>Aankopen:</strong> wat je kocht, wanneer en voor hoeveel. Je betaalt op de pagina van Stripe: je kaartgegevens zien wij nooit.</li>{% endif %}
+    <li><strong>Akkoorden:</strong> met welke versie van onze voorwaarden je akkoord ging, en wanneer.</li>
+    <li><strong>Technische gegevens:</strong> om het raden van wachtwoorden af te remmen, worden inlogpogingen kort geteld per e-mailadres en IP-adres. Onze webserver kan ook standaard toegangslogs bijhouden.</li>
+</ul>
+<h2>Waarom we het gebruiken</h2>
+<ul>
+    <li>Om het spel en je account te laten werken. Dit is nodig om de dienst te leveren waarvoor je je aanmeldde.</li>
+    <li>Om het spel veilig en eerlijk te houden: misbruik, valsspelen en spam voorkomen en meldingen afhandelen. Dit is ons gerechtvaardigd belang.</li>
+    <li>Om je te vertellen wat er in het spel gebeurt, per e-mail{% if facts.push %} of pushmelding{% endif %}. In je instellingen kies je wat je krijgt.{% if facts.push %} Pushmeldingen worden alleen verstuurd als je ze inschakelt.{% endif %} E-mails over je account zelf, zoals om je wachtwoord opnieuw in te stellen, worden altijd verstuurd.</li>
+    {% if facts.purchases %}<li>Om je aankopen af te handelen en bij te houden wat de wet vraagt.</li>{% endif %}
+</ul>
+<p>We verkopen je gegevens niet en gebruiken ze niet voor advertenties.{% if facts.sign_in_days %} Accounts die vanaf hetzelfde IP-adres of apparaat inlogden, worden automatisch gemarkeerd, zodat een beheerder kan nagaan of één persoon meerdere accounts speelt. Een beheerder bekijkt die markeringen altijd zelf; er gebeurt niets automatisch met je account.{% endif %}</p>
+<h2>Wie het kan zien</h2>
+<ul>
+    <li><strong>Andere spelers</strong> zien je spelersnaam, je profiel en wat je in het spel plaatst. Je e-mailadres zien ze nooit. Privéberichten worden alleen getoond aan jou en aan wie je schrijft, en aan beheerders wanneer er een gemeld wordt.</li>
+    <li><strong>Beheerders</strong> kunnen accounts en inhoud zien, om het spel te modereren en je te helpen.</li>
+    <li><strong>Dienstverleners</strong> die het spel hosten en de e-mails bezorgen, verwerken gegevens namens ons, alleen om de dienst te laten werken.</li>
+    {% if facts.google %}<li><strong>Google</strong>, als je ervoor kiest om in te loggen met Google.</li>{% endif %}
+    {% if facts.recaptcha %}<li><strong>Google</strong>, wanneer je een account met een wachtwoord aanmaakt: de registratiepagina kan Google reCAPTCHA gebruiken om mensen van bots te onderscheiden, waarbij je IP-adres en technische gegevens over je browser worden verwerkt.</li>{% endif %}
+    {% if facts.purchases %}<li><strong>Stripe</strong>, als je iets koopt. Stripe handelt de betaling af onder zijn eigen privacybeleid.</li>{% endif %}
+    {% if facts.push %}<li><strong>De pushdienst van je browser</strong> (van de maker van je browser), als je pushmeldingen inschakelt.</li>{% endif %}
+</ul>
+<p>Sommige van deze bedrijven kunnen gegevens buiten de Europese Economische Ruimte verwerken. Ze moeten die dan beschermen op een manier die de AVG aanvaardt.</p>
+<h2>Hoe lang we het bewaren</h2>
+<ul>
+    <li>We bewaren je gegevens zolang je account bestaat.</li>
+    {% if facts.sign_in_days %}<li>Inloggegevens (IP-adressen, browsers en apparaatvingerafdrukken) worden na {{ facts.sign_in_days }} dagen gewist, of wanneer je account gewist wordt.</li>{% endif %}
+    {% if facts.inactive_warn_days %}<li>Speel je {{ facts.inactive_warn_days }} dagen niet, dan mailen we je. Kom je binnen {{ facts.inactive_grace_days }} dagen na die e-mail niet terug, dan wordt je account gewist.</li>{% endif %}
+    <li>Je kunt je account verwijderen in je instellingen.{% if facts.deletion_grace_days %} Het wordt meteen uit het spel gehaald en {{ facts.deletion_grace_days }} dagen later gewist. Tot dan kun je annuleren door opnieuw in te loggen.{% else %} Het wordt dan meteen gewist.{% endif %}</li>
+    <li>{% block erasure %}Als je account gewist wordt, verdwijnen je e-mailadres, naam, profiel en aanmeldgegevens. Berichten en forumberichten die je schreef, blijven zichtbaar voor de mensen met wie je ze deelde, zonder je naam.{% endblock %}</li>
+    {% if facts.purchases %}<li>Gegevens over aankopen bewaren we zolang de belastingwet dat vraagt.</li>{% endif %}
+</ul>
+<h2>Je rechten</h2>
+<p>Op grond van de AVG heb je het recht om je persoonsgegevens in te zien, te laten corrigeren of wissen, het gebruik ervan te beperken of er bezwaar tegen te maken, een kopie te krijgen en een gegeven toestemming op elk moment in te trekken. Mail ons om deze rechten uit te oefenen en we antwoorden binnen een maand. De meeste gegevens kun je zelf wijzigen in je instellingen, en daar kun je er ook een kopie van downloaden.</p>
+<p>Je hebt ook het recht om een klacht in te dienen bij je nationale gegevensbeschermingsautoriteit.{% if country == 'BE' %} In België is dat de Gegevensbeschermingsautoriteit (Autorité de protection des données).{% endif %}</p>
+<h2>Cookies</h2>
+<p>We gebruiken alleen cookies die strikt noodzakelijk zijn. Details staan in ons <a href="{{ path('stijnhau_legal_page', {page: 'cookies'}) }}">cookiebeleid</a>.</p>
+<h2>Wijzigingen in dit beleid</h2>
+<p>Als we dit beleid wijzigen, passen we de datum bovenaan deze pagina aan.</p>

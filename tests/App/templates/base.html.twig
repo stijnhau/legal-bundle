@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="{{ app.locale }}">
+<head><title>{% block title %}{% endblock %}</title></head>
+<body>
+{% for message in app.flashes('success') %}<p class="flash">{{ message }}</p>{% endfor %}
+{% block body %}{% endblock %}
+<footer>{% for page in legal_pages() %}<a href="{{ path('stijnhau_legal_page', {page: page.value}) }}">{{ page|trans }}</a>{% endfor %}</footer>
+{{ include('@StijnhauLegal/cookie_notice.html.twig') }}
+</body>
+</html>

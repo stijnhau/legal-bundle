@@ -1,0 +1,52 @@
+<p>Cette politique explique quelles données personnelles {{ app_name }} collecte, pourquoi, qui peut les voir et quels sont vos droits.</p>
+<h2>Qui est responsable</h2>
+<p>Responsable de vos données personnelles : {{ operator ?? 'les administrateurs de ' ~ app_name }}. Pour toute question sur vos données, ou pour exercer l'un des droits ci-dessous, écrivez à <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+<h2>Ce que nous collectons</h2>
+<ul>
+    <li><strong>Données de compte :</strong> {% block account %}votre nom de joueur, votre adresse e-mail et votre mot de passe (stocké uniquement sous forme de hachage à sens unique){% endblock %}.</li>
+    {% if facts.google or facts.two_factor %}<li><strong>Données de connexion :</strong> {% if facts.google %}si vous vous connectez avec Google, votre identifiant de compte Google{% endif %}{% if facts.google and facts.two_factor %} ; {% endif %}{% if facts.two_factor %}si vous activez l'authentification à deux facteurs, le secret servant à vérifier vos codes{% endif %}.</li>{% endif %}
+    <li><strong>Profil :</strong> {% if facts.avatar %}votre photo de profil, {% endif %}ce que vous écrivez sur vous et votre langue.</li>
+    <li><strong>Données de jeu :</strong> {% block game %}votre progression et tout ce que vous faites d'autre dans le jeu{% endblock %}.</li>
+    <li><strong>Ce que vous écrivez :</strong> messages, chat, messages du forum et signalements que vous envoyez aux administrateurs.</li>
+    <li><strong>Paramètres de notification :</strong> les notifications et e-mails que vous souhaitez.{% if facts.push %} Si vous activez les notifications push, également l'adresse que le service push de votre navigateur nous a fournie pour cet appareil.{% endif %}</li>
+    {% if facts.sign_in_days %}<li><strong>Données anti-triche :</strong> l'adresse IP et le navigateur avec lesquels vous vous connectez, et une empreinte de l'appareil : un hachage à sens unique que votre navigateur calcule à partir, entre autres, de la taille de votre écran, de votre fuseau horaire, de votre langue et de votre carte graphique. Seul le hachage nous est envoyé.</li>{% endif %}
+    {% block collected %}{% endblock %}
+    {% if facts.purchases %}<li><strong>Achats :</strong> ce que vous avez acheté, quand et à quel prix. Vous payez sur la page de Stripe : nous ne voyons jamais les données de votre carte.</li>{% endif %}
+    <li><strong>Accords :</strong> la version de nos conditions que vous avez acceptée, et quand.</li>
+    <li><strong>Données techniques :</strong> pour freiner les tentatives de deviner un mot de passe, les tentatives de connexion sont comptées brièvement par adresse e-mail et adresse IP. Notre serveur web peut aussi conserver des journaux d'accès standard.</li>
+</ul>
+<h2>Pourquoi nous les utilisons</h2>
+<ul>
+    <li>Pour faire fonctionner le jeu et votre compte. C'est nécessaire pour fournir le service auquel vous vous êtes inscrit.</li>
+    <li>Pour garder le jeu sûr et équitable : prévenir les abus, la triche et le spam, et traiter les signalements. C'est notre intérêt légitime.</li>
+    <li>Pour vous dire ce qui se passe dans le jeu, par e-mail{% if facts.push %} ou notification push{% endif %}. Vous choisissez ce que vous recevez dans vos paramètres.{% if facts.push %} Les notifications push ne sont envoyées que si vous les activez.{% endif %} Les e-mails concernant votre compte lui-même, comme la réinitialisation du mot de passe, sont toujours envoyés.</li>
+    {% if facts.purchases %}<li>Pour traiter vos achats et conserver ce que la loi exige.</li>{% endif %}
+</ul>
+<p>Nous ne vendons pas vos données et ne les utilisons pas à des fins publicitaires.{% if facts.sign_in_days %} Les comptes connectés depuis la même adresse IP ou le même appareil sont signalés automatiquement, afin qu'un administrateur puisse vérifier si une seule personne joue plusieurs comptes. Un administrateur examine toujours ces signalements ; rien n'est fait automatiquement à votre compte.{% endif %}</p>
+<h2>Qui peut les voir</h2>
+<ul>
+    <li><strong>Les autres joueurs</strong> voient votre nom de joueur, votre profil et ce que vous publiez dans le jeu. Ils ne voient jamais votre adresse e-mail. Les messages privés ne sont montrés qu'à vous et à leur destinataire, et aux administrateurs lorsque l'un d'eux est signalé.</li>
+    <li><strong>Les administrateurs</strong> peuvent voir les comptes et les contenus, pour modérer le jeu et vous aider.</li>
+    <li><strong>Les prestataires</strong> qui hébergent le jeu et envoient ses e-mails traitent des données pour notre compte, uniquement pour faire fonctionner le service.</li>
+    {% if facts.google %}<li><strong>Google</strong>, si vous choisissez de vous connecter avec Google.</li>{% endif %}
+    {% if facts.recaptcha %}<li><strong>Google</strong>, lorsque vous créez un compte avec un mot de passe : la page d'inscription peut utiliser Google reCAPTCHA pour distinguer les humains des robots, ce qui implique le traitement de votre adresse IP et de données techniques sur votre navigateur.</li>{% endif %}
+    {% if facts.purchases %}<li><strong>Stripe</strong>, si vous achetez quelque chose. Stripe traite le paiement selon sa propre politique de confidentialité.</li>{% endif %}
+    {% if facts.push %}<li><strong>Le service push de votre navigateur</strong> (exploité par l'éditeur de votre navigateur), si vous activez les notifications push.</li>{% endif %}
+</ul>
+<p>Certaines de ces entreprises peuvent traiter des données en dehors de l'Espace économique européen. Elles doivent alors les protéger d'une manière admise par le RGPD.</p>
+<h2>Combien de temps nous les conservons</h2>
+<ul>
+    <li>Nous conservons vos données tant que votre compte existe.</li>
+    {% if facts.sign_in_days %}<li>Les données de connexion (adresses IP, navigateurs et empreintes d'appareils) sont supprimées au bout de {{ facts.sign_in_days }} jours, ou lorsque votre compte est effacé.</li>{% endif %}
+    {% if facts.inactive_warn_days %}<li>Si vous ne jouez pas pendant {{ facts.inactive_warn_days }} jours, nous vous écrivons par e-mail. Si vous ne revenez pas dans les {{ facts.inactive_grace_days }} jours suivant cet e-mail, votre compte est effacé.</li>{% endif %}
+    <li>Vous pouvez supprimer votre compte dans vos paramètres.{% if facts.deletion_grace_days %} Il est aussitôt retiré du jeu et effacé {{ facts.deletion_grace_days }} jours plus tard. D'ici là, vous pouvez annuler en vous reconnectant.{% else %} Il est alors effacé aussitôt.{% endif %}</li>
+    <li>{% block erasure %}L'effacement de votre compte supprime votre adresse e-mail, votre nom, votre profil et vos données de connexion. Les messages et publications de forum que vous avez écrits restent visibles pour les personnes concernées, sans votre nom.{% endblock %}</li>
+    {% if facts.purchases %}<li>Les données d'achat sont conservées aussi longtemps que la loi fiscale l'exige.</li>{% endif %}
+</ul>
+<h2>Vos droits</h2>
+<p>En vertu du RGPD, vous avez le droit d'accéder à vos données personnelles, de les faire rectifier ou effacer, d'en limiter l'utilisation ou de vous y opposer, d'en recevoir une copie et de retirer à tout moment un consentement donné. Écrivez-nous pour exercer ces droits et nous répondrons dans un délai d'un mois. Vous pouvez modifier la plupart de vos données vous-même dans vos paramètres, et y télécharger une copie.</p>
+<p>Vous avez aussi le droit d'introduire une réclamation auprès de votre autorité nationale de protection des données.{% if country == 'BE' %} En Belgique, il s'agit de l'Autorité de protection des données (Gegevensbeschermingsautoriteit).{% endif %}</p>
+<h2>Cookies</h2>
+<p>Nous n'utilisons que les cookies strictement nécessaires. Les détails figurent dans notre <a href="{{ path('stijnhau_legal_page', {page: 'cookies'}) }}">politique en matière de cookies</a>.</p>
+<h2>Modification de cette politique</h2>
+<p>Si nous modifions cette politique, nous changeons la date en haut de cette page.</p>

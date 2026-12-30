@@ -1,0 +1,13 @@
+{#- Every legal admin page extends this. Override it at
+    templates/bundles/StijnhauLegalBundle/admin/layout.html.twig to use your
+    admin layout: keep the `legal_title` and `legal_admin` blocks. -#}
+{% extends 'base.html.twig' %}
+{% trans_default_domain 'stijnhau_legal' %}
+
+{% block title %}{% block legal_title %}{{ 'admin.title'|trans }}{% endblock %}{% endblock %}
+
+{% block body %}
+    <div class="legal-admin">
+        {% block legal_admin %}{% endblock %}
+    </div>
+{% endblock %}

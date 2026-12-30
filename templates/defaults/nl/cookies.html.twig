@@ -1,0 +1,25 @@
+<p>Cookies zijn kleine tekstbestanden die een website in je browser opslaat. {{ app_name }} gebruikt alleen de cookies die nodig zijn om te werken. Er zijn geen analytische, advertentie- of trackingcookies, dus er valt niets in of uit te schakelen.</p>
+<h2>Cookies die we plaatsen</h2>
+<ul>
+    <li><strong>PHPSESSID</strong>: houdt je ingelogd, onthoudt de taal die je koos en beschermt formulieren tegen vervalsing. Blijft tot je je browser sluit.</li>
+    {% if facts.live_cookie %}<li><strong>{{ facts.live_cookie }}</strong>: laat de pagina nieuwe berichten en andere wijzigingen meteen tonen. Wordt alleen geplaatst terwijl je ingelogd bent. Blijft {{ facts.live_cookie_hours }} uur.</li>{% endif %}
+    {% block cookies %}{% endblock %}
+</ul>
+<p>Ze zijn strikt noodzakelijk, daarom worden ze geplaatst zonder om toestemming te vragen.</p>
+<h2>Andere opslag in je browser</h2>
+<ul>
+    <li>Wanneer je de cookiemelding sluit, onthouden we dat in de lokale opslag van je browser (als "cookie-notice-dismissed"), zodat we ze niet opnieuw tonen. Dit verlaat je apparaat nooit.</li>
+    {% if facts.sign_in_days %}<li>Zolang je ingelogd bent, wordt eenmaal per browsersessie een apparaatvingerafdruk berekend om mensen te vinden die meerdere accounts spelen (zie het <a href="{{ path('stijnhau_legal_page', {page: 'privacy'}) }}">privacybeleid</a>). Dat dit gebeurd is, staat in de sessieopslag van je browser (onder een naam die begint met "device-check-sent") tot je de browser sluit.</li>{% endif %}
+    {% block storage %}{% endblock %}
+</ul>
+<h2>Derden</h2>
+{% if facts.google or facts.recaptcha or facts.purchases %}
+    <ul>
+        {% if facts.google %}<li>Kies je ervoor om in te loggen met Google, dan word je doorgestuurd naar Google, dat onder zijn eigen beleid eigen cookies kan plaatsen.</li>{% endif %}
+        {% if facts.recaptcha %}<li>De registratiepagina kan Google reCAPTCHA laden, een controle dat je geen bot bent, die onder het beleid van Google een eigen cookie kan plaatsen.</li>{% endif %}
+        {% if facts.purchases %}<li>Koop je iets, dan betaal je op de pagina van Stripe zelf, die onder het beleid van Stripe cookies kan plaatsen.</li>{% endif %}
+    </ul>
+{% endif %}
+<p>{{ app_name }} bevat geen {{ facts.google or facts.recaptcha or facts.purchases ? 'andere ' }}trackers of advertenties van derden.</p>
+<h2>Cookies beheren</h2>
+<p>Je kunt cookies verwijderen of blokkeren in de instellingen van je browser, maar zonder de sessiecookie kun je niet inloggen. Meer over hoe we met je gegevens omgaan, staat in het <a href="{{ path('stijnhau_legal_page', {page: 'privacy'}) }}">privacybeleid</a>.</p>

@@ -1,0 +1,35 @@
+<p>Deze voorwaarden zijn de overeenkomst tussen jou en {{ app_name }}. Door een account aan te maken ga je ermee akkoord.</p>
+<h2>Wie we zijn</h2>
+<p>{{ app_name }} wordt beheerd door {{ operator ?? 'de beheerders' }}. Je kunt ons bereiken via <a href="mailto:{{ email }}">{{ email }}</a>.</p>
+<h2>Je account</h2>
+<p>Geef een juist e-mailadres op en houd je wachtwoord voor jezelf: je bent verantwoordelijk voor wat er met je account gebeurt. Ben je te jong om in je land een overeenkomst te sluiten, dan heb je toestemming van een ouder of voogd nodig.</p>
+<h2>Eerlijk spel</h2>
+<p>Je mag niet:</p>
+<ul>
+    <li>meer dan één account gebruiken om voordeel te halen;</li>
+    <li>bots of scripts voor je laten spelen;</li>
+    <li>misbruik maken van fouten in plaats van ze te melden;</li>
+    <li>andere spelers lastigvallen of bedreigen, of iets plaatsen dat illegaal, haatdragend of seksueel expliciet is;</li>
+    <li>je voordoen als iemand anders of spam versturen;</li>
+    <li>inbreken in {{ app_name }}, het overbelasten of andere spelers op een andere manier hinderen.</li>
+    {% block rules %}{% endblock %}
+</ul>
+<h2>Wat je plaatst</h2>
+<p>Wat je schrijft en uploadt, blijft van jou. Je geeft ons toestemming om het te bewaren en in het spel te tonen zolang het er staat. Plaats alleen wat je mag plaatsen. We mogen verwijderen wat tegen deze voorwaarden ingaat.</p>
+<h2>Virtuele goederen</h2>
+<p>Geld, voorwerpen en al het andere dat je in het spel hebt, bestaan alleen in het spel. Ze hebben daarbuiten geen waarde en kunnen niet worden ingeruild voor echt geld of verkocht.{% if not facts.purchases %} Je kunt niets kopen met echt geld.{% endif %} We mogen de werking van het spel aanpassen, en daarmee wat ze in het spel waard zijn.</p>
+{% if facts.purchases %}
+    <h2>Aankopen</h2>
+    <p>Je kunt virtuele munten kopen met echt geld. De prijs zie je voor je betaalt, en betalingen verlopen via Stripe. In ons <a href="{{ path('stijnhau_legal_page', {page: 'refund-policy'}) }}">terugbetalingsbeleid</a> staat wanneer je je geld terugkrijgt.</p>
+{% endif %}
+{% block extra %}{% endblock %}
+<h2>Als je de regels overtreedt</h2>
+<p>We mogen je waarschuwen, je het zwijgen opleggen, terugnemen wat je oneerlijk verkreeg, of je account tijdelijk of definitief sluiten, afhankelijk van hoe ernstig het is. Denk je dat we ons vergissen, mail ons dan en we bekijken het opnieuw.</p>
+<h2>Je account beëindigen</h2>
+<p>Je kunt je account op elk moment verwijderen in je instellingen.{% if facts.inactive_warn_days %} Speel je {{ facts.inactive_warn_days }} dagen niet, dan mailen we je; kom je binnen {{ facts.inactive_grace_days }} dagen daarna niet terug, dan sluiten we je account.{% endif %} Wat er met je gegevens gebeurt, staat in ons <a href="{{ path('stijnhau_legal_page', {page: 'privacy'}) }}">privacybeleid</a>.</p>
+<h2>Wat je van ons mag verwachten</h2>
+<p>We doen ons best om {{ app_name }} draaiende te houden, maar we kunnen niet beloven dat het altijd werkt, nooit fouten bevat of altijd zal blijven bestaan. Voor zover de wet het toelaat, zijn we niet aansprakelijk voor schade die daaruit voortvloeit. We beperken onze aansprakelijkheid niet bij opzet of grove fout, of waar de wet dat niet toelaat, en niets in deze voorwaarden neemt rechten weg die je als consument hebt.</p>
+<h2>Wijzigingen in deze voorwaarden</h2>
+<p>We mogen deze voorwaarden wijzigen. Is een wijziging belangrijk voor jou, dan vragen we je akkoord met de nieuwe versie voor je verder speelt. Wil je dat niet, dan kun je je account verwijderen.</p>
+<h2>Recht</h2>
+<p>Op deze voorwaarden is het recht van {{ country_name }} van toepassing. Ben je consument, dan behoud je ook de bescherming van het recht van het land waar je woont, en kun je daar naar de rechter.</p>

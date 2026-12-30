@@ -1,0 +1,24 @@
+{% extends '@StijnhauLegal/admin/layout.html.twig' %}
+{% trans_default_domain 'stijnhau_legal' %}
+
+{% block legal_admin %}
+    <div class="page-head"><h1>{{ 'admin.title'|trans }}</h1></div>
+    <section class="card">
+        <p>{{ 'admin.explanation'|trans }}</p>
+        <div class="table-scroll">
+        <table class="legal-admin-pages">
+            <thead><tr><th>{{ 'admin.page'|trans }}</th><th>{{ 'admin.version'|trans }}</th><th>{{ 'admin.text'|trans }}</th><th>{{ 'admin.lawyer'|trans }}</th></tr></thead>
+            <tbody>
+            {% for text in texts %}
+                <tr data-legal-page="{{ text.page.value }}">
+                    <td><a href="{{ path('stijnhau_legal_admin_edit', {page: text.page.value}) }}">{{ text.page|trans }}</a></td>
+                    <td>{% if text.publishedAt %}{{ text.version }} <span class="meta">{{ text.publishedAt|date('Y-m-d') }}</span>{% else %}{{ 'admin.unpublished'|trans }}{% endif %}</td>
+                    <td>{{ (text.isDefault ? 'admin.default' : 'admin.edited')|trans }}</td>
+                    <td>{{ (text.isReviewed ? 'admin.reviewed' : 'admin.not_reviewed')|trans }}</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </section>
+{% endblock %}

@@ -1,0 +1,8 @@
+{#- Include this at the end of every page, with assets/cookie-notice.js. Hidden
+    until the script shows it to who hasn't closed it yet. Anything with
+    data-cookie-notice-open brings it back. -#}
+{% trans_default_domain 'stijnhau_legal' %}
+<div id="cookie-notice" role="region" aria-label="{{ 'cookies.label'|trans }}" hidden>
+    <p>{{ 'cookies.text'|trans }} <a href="{{ path('stijnhau_legal_page', {page: 'cookies'}) }}">{{ 'cookies.more'|trans }}</a></p>
+    <button type="button" data-cookie-notice-accept>{{ 'cookies.close'|trans }}</button>
+</div>

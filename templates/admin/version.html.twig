@@ -1,0 +1,16 @@
+{% extends '@StijnhauLegal/admin/layout.html.twig' %}
+{% trans_default_domain 'stijnhau_legal' %}
+
+{% block legal_title %}{{ page|trans }} {{ text.version }} · {{ 'admin.title'|trans }}{% endblock %}
+
+{% block legal_admin %}
+    <p class="breadcrumbs"><a href="{{ path('stijnhau_legal_admin') }}">{{ 'admin.title'|trans }}</a> › <a href="{{ path('stijnhau_legal_admin_edit', {page: page.value}) }}">{{ page|trans }}</a></p>
+    <div class="page-head"><h1>{{ page|trans }}, {{ 'admin.version'|trans|lower }} {{ text.version }}</h1></div>
+    <p class="meta">{{ text.publishedAt|date('Y-m-d H:i') }}</p>
+    {% for locale, body in text.bodies %}
+        <section class="card" lang="{{ locale }}">
+            <h2>{{ locale|upper }}</h2>
+            {{ body|raw }}
+        </section>
+    {% endfor %}
+{% endblock %}
